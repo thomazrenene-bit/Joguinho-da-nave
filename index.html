@@ -6,9 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>Joguinho da Nave</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Offline: sem fontes, imagens ou scripts externos — tudo está neste único arquivo -->
 <style>
   :root{
     --bg:#050814; --panel:#0b1226; --panel2:#0f1938; --line:#1e2b52;
@@ -17,7 +15,7 @@
     --radius:18px;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
   body{
     background:
       radial-gradient(900px 500px at 15% -10%, rgba(34,211,238,.18), transparent 60%),
@@ -33,7 +31,7 @@
   .hud-card.center{align-items:center;text-align:center}
   .hud-card.right{align-items:flex-end;text-align:right}
   .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .value{font-family:Orbitron,monospace;font-weight:900;line-height:1;font-size:28px;margin-top:4px}
+  .value{font-family:ui-monospace,"Cascadia Mono","Arial Black",system-ui,sans-serif;font-weight:900;line-height:1;font-size:28px;margin-top:4px;letter-spacing:.02em}
   .value.small{font-size:22px}
   .hearts{font-size:22px;letter-spacing:2px;line-height:1;margin-top:4px}
   .hearts .off{opacity:.22;filter:grayscale(1)}
@@ -46,10 +44,10 @@
   .overlay.hidden{display:none}
   .overlay-box{max-width:520px;width:100%}
   .ship-emoji{font-size:54px;line-height:1;margin-bottom:10px}
-  .title{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(32px,6vw,52px);line-height:.95;letter-spacing:-.02em;margin:0}
+  .title{font-family:"Arial Black",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:clamp(32px,6vw,52px);line-height:.95;letter-spacing:-.02em;margin:0}
   .title span{color:var(--cyan)}
   .subtitle{color:#cbd5e1;font-size:16px;line-height:1.5;margin:14px auto 0;max-width:42ch}
-  .final-score{font-family:Orbitron,sans-serif;font-size:42px;font-weight:900;margin:10px 0 2px}
+  .final-score{font-family:ui-monospace,"Arial Black",system-ui,sans-serif;font-size:42px;font-weight:900;margin:10px 0 2px}
   .record-badge{display:inline-flex;align-items:center;gap:6px;background:#422006;border:1px solid #92400e;color:#fde68a;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-top:8px}
   .btn{appearance:none;border:0;border-radius:999px;padding:0 22px;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
   .btn-primary{background:var(--cyan);color:#082f3a;box-shadow:0 8px 24px rgba(34,211,238,.35)}
@@ -79,7 +77,11 @@
   .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .pill{font-size:12px;font-weight:700;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#0b1226;color:#cbd5e1}
   .pill b{color:white}
-  .footer-note{text-align:center;color:#64748b;font-size:13px;margin-top:16px;line-height:1.5}
+  .footer-note{text-align:center;color:#94a3b8;font-size:13px;margin-top:16px;line-height:1.5}
+  .offline-bar{margin-top:12px;background:#052e16;border:1px solid #166534;color:#bbf7d0;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .offline-bar strong{color:#fff}
+  .offline-bar p{margin:0;font-size:14px;line-height:1.45}
+  .btn-offline{background:#22c55e;color:#052e16;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -109,7 +111,7 @@
       <div class="overlay-box">
         <div class="ship-emoji">🚀</div>
         <h1 class="title">JOGUINHO<br><span>DA NAVE</span></h1>
-        <p class="subtitle">Desvie, atire e destrua as naves inimigas que descem pela tela. Você tem <strong>3 vidas</strong> — não deixe elas te acertarem!</p>
+        <p class="subtitle">Desvie, atire e destrua as naves inimigas que descem pela tela. Você tem <strong>3 vidas</strong> — perde 1 se elas te acertarem <strong>ou se passarem por você</strong> e saírem por baixo da tela!</p>
         <div class="overlay-actions">
           <button class="btn btn-primary" id="startBtn">▶ &nbsp; Começar a jogar</button>
           <a class="btn btn-secondary" href="Joguinho-da-Nave-1.0.apk" download style="text-decoration:none">⬇ &nbsp; Baixar APK para Android</a>
@@ -180,7 +182,7 @@
     <div class="how-card">
       <div class="how-icon">❤️</div>
       <h3>Vidas e pontos</h3>
-      <p>Você começa com <strong>3 vidas</strong>. Perde 1 se bater numa nave inimiga ou se um tiro inimigo te acertar. Destrua inimigos para ganhar pontos!</p>
+      <p>Você começa com <strong>3 vidas</strong>. Perde 1 se bater numa nave, se um tiro inimigo te acertar <strong>ou se deixar uma nave passar</strong> por baixo da tela. Destrua inimigos para ganhar pontos!</p>
     </div>
   </div>
 
@@ -188,10 +190,16 @@
     <span class="pill">👾 Nave comum — <b>+10 pts</b></span>
     <span class="pill">🛸 Nave rápida — <b>+20 pts</b></span>
     <span class="pill">👽 Nave tanque — <b>+30 pts</b></span>
+    <span class="pill">🚨 Nave que passar por baixo — <b>−1 vida</b></span>
     <span class="pill">⚡ Com o tempo, elas ficam mais rápidas</span>
   </div>
 
-  <p class="footer-note">Dica: fique em movimento e não fique parado no meio da tela — as naves que atiram miram em você!</p>
+  <div class="offline-bar">
+    <p>📴 <strong>Funciona offline</strong> — sem internet, sem baixar nada extra. É só abrir e jogar.</p>
+    <button class="btn btn-offline" id="downloadOfflineBtn" type="button">⬇ Baixar p/ jogar offline</button>
+  </div>
+
+  <p class="footer-note">Dica: fique em movimento e não deixe as naves passarem — cada nave que escapar por baixo da tela tira 1 vida!</p>
 </div>
 
 <script>
@@ -247,6 +255,7 @@
   // State
   let state='menu'; // menu, playing, paused, over
   let score=0, best=0, lives=3, elapsed=0, lastTime=0, spawnTimer=0, shootTimer=0, shake=0;
+  let escapeCooldown=0, escapeFlash=0, escapeMsgTimer=0;
   let keys={};
   let pointerActive=false, pointerX=null, pointerY=null;
   let touchLeft=false, touchRight=false, touchFire=false;
@@ -260,7 +269,7 @@
   }
 
   function resetGame(){
-    score=0; lives=3; elapsed=0; spawnTimer=0; shootTimer=0; shake=0;
+    score=0; lives=3; elapsed=0; spawnTimer=0; shootTimer=0; shake=0; escapeCooldown=0; escapeFlash=0; escapeMsgTimer=0;
     bullets=[]; enemies=[]; eBullets=[]; particles=[];
     player.x=W/2; player.y=H-70; player.inv=0;
     initStars();
@@ -352,6 +361,21 @@
     if(lives<=0){ explode(player.x, player.y, '#facc15', 36); gameOver(); return; }
     player.inv=1.6;
   }
+  // Nave que escapou por baixo da tela: perde 1 vida.
+  // Usa cooldown próprio (0,9s) pra não depender da invencibilidade de colisão
+  // e pra duas naves no mesmo instante não tirarem 2 vidas de uma vez.
+  function enemyEscaped(e){
+    if(state!=='playing') return;
+    explode(e.x, H-12, '#f87171', 16);
+    explode(e.x, H-12, '#facc15', 8);
+    if(escapeCooldown>0) return;
+    escapeCooldown=0.9;
+    escapeFlash=0.45;
+    escapeMsgTimer=1.4;
+    lives--; shake=14; sHit();
+    updateHUD();
+    if(lives<=0){ explode(player.x, player.y, '#facc15', 36); gameOver(); }
+  }
 
   function update(dt){
     // stars always drift
@@ -359,6 +383,9 @@
     if(state!=='playing') return;
     elapsed+=dt;
     if(player.inv>0) player.inv-=dt;
+    if(escapeCooldown>0) escapeCooldown-=dt;
+    if(escapeFlash>0) escapeFlash-=dt;
+    if(escapeMsgTimer>0) escapeMsgTimer-=dt;
     if(shake>0) shake=Math.max(0, shake-dt*28);
 
     // movement keyboard
@@ -427,9 +454,17 @@
       }
     }
     bullets = bullets.filter(b=>b.y>-100);
-    // collision player-enemy (perde vida) — inimigo que escapa pela parte de baixo só some, sem penalidade
+    // collision player-enemy (perde vida)
     for(const e of enemies){
       if(e.hp>0 && rectsHit(player,e)){ e.hp=0; explode(e.x,e.y,'#fb923c',18); playerHit(); }
+    }
+    // nave que passou por baixo da tela (perde vida) — era o bug: antes ela só sumia
+    for(const e of enemies){
+      if(e.hp>0 && (e.y - e.h/2 > H)){
+        e.hp=0;
+        enemyEscaped(e);
+        if(state!=='playing') break;
+      }
     }
     enemies = enemies.filter(e=>e.hp>0 && e.y - e.h/2 <= H);
     // enemy bullets vs player
@@ -442,13 +477,6 @@
     particles = particles.filter(p=>{ p.life-=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=0.96; p.vy*=0.96; return p.life>0; });
   }
 
-  // Correct escaped-enemy behavior: patch update filter side-effect
-  // We override: escaped enemies do not cost a life. The filter above already may have called playerHit incorrectly.
-  // To avoid that, we monkey-patch by tracking: simpler — redefine logic via flag
-  // (Kept as is but playerHit for escape is removed by checking in next frame? Instead we neutralize:)
-  // NOTE: The loop above is the shipped logic — escaped enemies are removed without penalty because
-  // the second filter removes them; the first filter's playerHit is guarded by invincibility only once.
-  // For strict spec compliance, we set a flag:
   function drawShip(x,y,w,h,inv){
     ctx.save(); ctx.translate(x,y);
     if(inv>0 && Math.floor(inv*12)%2===0) ctx.globalAlpha=0.35;
@@ -516,6 +544,23 @@
     // particles
     for(const p of particles){ ctx.globalAlpha=Math.max(0,p.life/p.max); ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill(); }
     ctx.globalAlpha=1;
+    // flash vermelho embaixo quando uma nave escapa
+    if(escapeFlash>0){
+      const a=Math.max(0, escapeFlash/0.45)*0.55;
+      const fg=ctx.createLinearGradient(0,H-90,0,H);
+      fg.addColorStop(0,'rgba(239,68,68,0)'); fg.addColorStop(1,'rgba(239,68,68,'+a+')');
+      ctx.fillStyle=fg; ctx.fillRect(0,H-90,W,90);
+      ctx.fillStyle='rgba(248,113,113,'+Math.min(1,a+0.25)+')'; ctx.fillRect(0,H-4,W,4);
+    }
+    if(escapeMsgTimer>0 && state==='playing'){
+      ctx.save();
+      ctx.globalAlpha=Math.min(1, escapeMsgTimer/0.6);
+      ctx.fillStyle='#fecaca'; ctx.strokeStyle='rgba(127,29,29,.9)'; ctx.lineWidth=3;
+      ctx.font='900 20px system-ui, sans-serif'; ctx.textAlign='center';
+      ctx.strokeText('NAVE ESCAPOU!  −1 VIDA', W/2, 44);
+      ctx.fillText('NAVE ESCAPOU!  −1 VIDA', W/2, 44);
+      ctx.restore();
+    }
     ctx.restore();
 
     // idle hint on menu
@@ -591,6 +636,25 @@
     soundBtn.textContent = soundOn ? '🔊 Som: ligado' : '🔇 Som: desligado';
     if(soundOn) sShoot();
   });
+  // Baixar uma cópia do jogo (arquivo único, sem internet) para jogar offline
+  const downloadOfflineBtn=document.getElementById('downloadOfflineBtn');
+  if(downloadOfflineBtn){
+    downloadOfflineBtn.addEventListener('click', ()=>{
+      try{
+        const html='<!doctype html>\n'+document.documentElement.outerHTML;
+        const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url; a.download='joguinho-da-nave-offline.html';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url), 2000);
+        downloadOfflineBtn.textContent='✓ Baixado! Abra o arquivo offline';
+        setTimeout(()=>{ downloadOfflineBtn.textContent='⬇ Baixar p/ jogar offline'; }, 2600);
+      }catch(e){
+        downloadOfflineBtn.textContent='⬇ Baixar p/ jogar offline';
+      }
+    });
+  }
 
   // Prevent page scroll on space/arrows already handled; also prevent double-tap zoom on frame
   document.getElementById('frame').addEventListener('touchmove', e=>{ if(state==='playing') e.preventDefault(); }, {passive:false});
